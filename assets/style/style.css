@@ -55,6 +55,11 @@ figure img {
   padding-top: 1rem;
 }
 
+.text-red {
+  color: rgb(232, 77, 77);
+  font-weight: 700;
+}
+
 
 
 

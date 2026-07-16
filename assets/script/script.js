@@ -3,11 +3,31 @@ let user;
 function getUserDetails(){
   fetch('https://randomuser.me/api/')
   .then((response) => {
+    if(response.status === 404){
+      throw new Error('Request Not Found');
+    }else if(response.status === 500){
+      throw new Error('Server Error');
+    }else if(!response.ok){
+      throw new Error("Request wasn't success");
+    }
+    const container = document.querySelector('.container');
+    if(container.classList.contains('text-red')){
+      document.querySelector('.text-red').remove();
+    }
     return response.json();
   }).then((data) => {
     user = processUserDetails(data?.results[0]);
     updateDOM();
-  }).catch(error => console.error(error));
+  }).catch(error => {
+    if (!document.querySelector(".text-red")) {
+      const h2 = document.createElement("h2");
+      const node = document.createTextNode("Error Occured..");
+      h2.appendChild(node);
+      h2.classList.add("text-red");
+      document.querySelector(".container").appendChild(h2);
+      console.error(error);
+    }
+  });
 }
 
 function processUserDetails(data){
